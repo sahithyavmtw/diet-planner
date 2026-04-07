@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Diet Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-left: 5px solid green;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Diet Planner</h1>
+    <p>Personalized Diet Based on Health Symptoms</p>
+</header>
+
+<div class="container">
+
+    <!-- Step 1: Enter Symptoms -->
+    <div class="box">
+        <h2>Step 1: Enter Your Symptoms</h2>
+        <input type="text" id="symptoms" placeholder="e.g. diabetes, weight loss, anemia">
+        <button onclick="showQuestions()">Next</button>
+    </div>
+
+    <!-- Step 2: Questions -->
+    <div class="box" id="questionsBox" style="display:none;">
+        <h2>Step 2: Answer Questions</h2>
+
+        <label>Age Group:</label>
+        <select id="age">
+            <option value="young">Below 25</option>
+            <option value="adult">25-50</option>
+            <option value="senior">Above 50</option>
+        </select>
+
+        <label>Activity Level:</label>
+        <select id="activity">
+            <option value="low">Low</option>
+            <option value="moderate">Moderate</option>
+            <option value="high">High</option>
+        </select>
+
+        <label>Severity of Symptoms:</label>
+        <select id="severity">
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+        </select>
+
+        <button onclick="generatePlan()">Generate Diet Plan</button>
+    </div>
+
+    <!-- Step 3: Result -->
+    <div class="box result" id="resultBox" style="display:none;">
+        <h2>Your Personalized Diet Plan</h2>
+        <p id="dietPlan"></p>
+    </div>
+
+</div>
+
+<script>
+
+function showQuestions() {
+    let symptoms = document.getElementById("symptoms").value;
+    if(symptoms === "") {
+        alert("Please enter your symptoms");
+    } else {
+        document.getElementById("questionsBox").style.display = "block";
+    }
+}
+
+function generatePlan() {
+    let symptoms = document.getElementById("symptoms").value.toLowerCase();
+    let age = document.getElementById("age").value;
+    let activity = document.getElementById("activity").value;
+    let severity = document.getElementById("severity").value;
+
+    let plan = "";
+
+    // Simple rule-based logic
+    if(symptoms.includes("diabetes")) {
+        plan += "<b>Condition: Diabetes</b><br>";
+        plan += "Eat: Whole grains, vegetables, nuts.<br>";
+        plan += "Avoid: Sugar, sweets, white rice.<br><br>";
+    }
+
+    if(symptoms.includes("weight loss")) {
+        plan += "<b>Condition: Weight Loss</b><br>";
+        plan += "Eat: Protein-rich foods, fruits, nuts.<br>";
+        plan += "Avoid: Junk food, sugary drinks.<br><br>";
+    }
+
+    if(symptoms.includes("anemia")) {
+        plan += "<b>Condition: Anemia</b><br>";
+        plan += "Eat: Spinach, dates, iron-rich foods.<br>";
+        plan += "Avoid: Tea/coffee after meals.<br><br>";
+    }
+
+    // Additional personalization
+    plan += "<b>General Advice:</b><br>";
+    plan += "Age Group: " + age + "<br>";
+    plan += "Activity Level: " + activity + "<br>";
+    plan += "Severity: " + severity + "<br>";
+
+    document.getElementById("dietPlan").innerHTML = plan;
+    document.getElementById("resultBox").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
